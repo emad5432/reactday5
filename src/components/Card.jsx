@@ -17,7 +17,7 @@ export default function Card({ title, name, img, desc, id }) {
   const [modalShow, setModalShow] = useState(false)
 
   return (
-    <div className="bg-amber-50 p-2 rounded-2xl border">
+    <div className="bg-slate-50 p-2 rounded-2xl border">
       <div className="text-center">
         <img
           src={`https://image.tmdb.org/t/p/w300/${img}`}
@@ -27,7 +27,7 @@ export default function Card({ title, name, img, desc, id }) {
         <h1 className="text-3xl font-bold mt-3">{title || name}</h1>
 
         <Button
-          className="bg-[#09f] text-white p-1.5 rounded cursor-pointer"
+          className="bg-danger text-white p-1.5 rounded cursor-pointer"
           variant="primary"
           onClick={() => setModalShow(true)}
         >
@@ -40,16 +40,16 @@ export default function Card({ title, name, img, desc, id }) {
               ? dispatch(removeFavorite(id))
               : dispatch(addFavorite(movie))
           }
-          className="btn btn-primary mx-2"
+          className="btn btn-danger mx-2"
         >
           {isFavorite ? (
-            <CiHeart fill="red" color="red" size={25} />
+            <CiHeart fill="white" color="red" size={25} />
           ) : (
             <CiHeart size={25} />
           )}
         </button>
 
-        <Link to={`/details/${id}`} className="btn btn-primary">
+        <Link to={`/details/${id}`} className="btn btn-danger">
           Details
         </Link>
 
